@@ -1,4 +1,6 @@
 import * as R from "./runner.js";
+// The page asks for app.js?v=<stamp>. The data uses the same stamp, so an update never mixes with cached files.
+const V = new URL(import.meta.url).search;
 const $ = id => document.getElementById(id), root = document.documentElement;
 const store = { get(k) { try { return JSON.parse(localStorage.getItem("progmeth:" + k)); } catch { return null; } }, set(k, v) { try { v === null ? localStorage.removeItem("progmeth:" + k) : localStorage.setItem("progmeth:" + k, JSON.stringify(v)); } catch { /* storage is off: edits last until the page closes */ } } };
 const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -183,7 +185,7 @@ async function route(first) {
   }
   if (n !== lec) {
     let d = lessons[n];
-    try { d ||= lessons[n] = await (async () => { const r = await fetch(`data/lec${n}.json`); if (!r.ok) throw Error(r.status); return r.json(); })(); }
+    try { d ||= lessons[n] = await (async () => { const r = await fetch(`data/lec${n}.json${V}`); if (!r.ok) throw Error(r.status); return r.json(); })(); }
     catch { $("main").innerHTML = `<p class="wait">This lecture could not be loaded. <a href="#lec${n}" onclick="location.reload()">Try again</a></p>`; return; }
     lec = n; Object.assign(programs, d.programs);
     $("main").innerHTML = `<header class="lh" id="lec${n}"><h1>Lecture ${n}: ${esc(d.title)}</h1><p>${esc(d.sub).replace(/\n/g, "<br>")}</p></header>${d.html}<nav class="next" aria-label="Other lectures"><a href="#home">Contents</a>${n > 0 ? `<a href="#lec${n - 1}">Lecture ${n - 1}: ${esc(index[n - 1].title)}</a>` : ""}${n < 6 ? `<a href="#lec${n + 1}">Lecture ${n + 1}: ${esc(index[n + 1].title)}</a>` : ""}</nav>${ABOUT}`;
@@ -196,5 +198,5 @@ async function route(first) {
   const el = h && $(h); if (el && /-/.test(h)) el.scrollIntoView({ behavior: "instant" }); else if (!first || h) scrollTo({ top: 0, behavior: "instant" });
 }
 addEventListener("hashchange", () => route());
-index = await (await fetch("data/index.json")).json();
+index = await (await fetch("data/index.json" + V)).json();
 await route(true);
