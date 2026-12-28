@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prog Meth: run the lectures</title>
+<meta name="claude:search" content="Interactive lecture notes for 2110215 Programming Methodology, Java 25. Lectures 0 to 6 cover basic Java, classes and objects, inheritance, JUnit, abstract classes, interfaces, JavaFX windows, events and threads. Every Java example can be edited and run in the browser, with a playground for new programs.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="fx.css">
+</head>
+<body>
+<header class="top">
+  <button type="button" id="menu" class="icon" aria-expanded="false" aria-controls="nav" aria-label="Contents">☰</button>
+  <a class="brand" href="#lec0"><b>Programming Methodology</b> <span>2110215</span></a>
+  <button type="button" id="play" class="plain">Playground</button>
+</header>
+<nav id="nav" aria-label="Contents"></nav>
+<main id="main" tabindex="-1"><p class="wait">Loading the lecture…</p></main>
+<div id="grip" role="separator" aria-orientation="vertical" aria-label="Resize the code panel" tabindex="0"></div>
+<aside id="dock" aria-label="Code panel">
+  <div class="dh">
+    <div class="ttl"><strong id="ptitle">Code</strong> <a id="pback" href="#lec0">Show slide</a></div>
+    <button type="button" id="dclose" class="icon" aria-label="Close the code panel">✕</button>
+  </div>
+  <div class="tabs"><div id="files" role="tablist" aria-label="Files"></div><button type="button" id="addfile" class="icon" aria-label="Add a file" title="Add a file">+</button></div>
+  <form id="newfile" hidden><label for="fname">File name</label><input id="fname" name="fname" placeholder="Helper.java" autocomplete="off" spellcheck="false"><button type="submit" class="plain">Add</button></form>
+  <div id="ed" class="ed"><div id="gut" aria-hidden="true"></div><div class="edin"><pre id="hl" aria-hidden="true"></pre><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Java source code"></textarea></div></div>
+  <div class="bar"><button type="button" id="run" class="go">Run</button><button type="button" id="stop" class="plain" disabled>Stop</button><button type="button" id="reset" class="plain">Reset code</button><span id="state" role="status"></span></div>
+  <div class="inp" id="inp" hidden><label for="stdin">Input</label><textarea id="stdin" rows="2" spellcheck="false"></textarea></div>
+  <div class="res" id="res">
+    <p id="note" hidden></p>
+    <div id="win" class="win"></div>
+    <pre id="out" tabindex="0" aria-label="Console"></pre>
+  </div>
+</aside>
+<script src="fxhost.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

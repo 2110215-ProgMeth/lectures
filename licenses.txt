@@ -1,0 +1,16 @@
+This page uses the following software.
+
+TeaVM (runtime, class library, compiler) and teavm-javac
+  Copyright Alexey Andreev and contributors. Apache License 2.0.
+  https://github.com/konsoletyper/teavm
+  https://github.com/konsoletyper/teavm-javac
+  Changes made for this course: thread names and states, uncaught exception
+  messages, executors, Scanner, IO.readln, and console input.
+
+OpenJDK javac and parts of the OpenJDK class library
+  Copyright Oracle and/or its affiliates and contributors.
+  GNU General Public License, version 2, with the Classpath Exception.
+  https://github.com/openjdk/jdk25u
+
+The classes named org.junit.* and javafx.* in this page are small course
+versions written from scratch. They are not JUnit or OpenJFX.

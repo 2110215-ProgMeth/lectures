@@ -1,0 +1,40 @@
+/* Looks like the default JavaFX theme (Modena). Always light, as JavaFX is. */
+.fx-window{color-scheme:light;display:inline-flex;flex-direction:column;max-width:100%;background:#f4f4f4;border:1px solid #9aa0a6;border-radius:8px;overflow:hidden;box-shadow:0 6px 20px rgb(0 0 0/.22);color:#333;font:13px/1.35 Inter,system-ui,"Segoe UI",sans-serif}
+.fx-title{display:flex;align-items:center;justify-content:space-between;background:#dfe1e5;padding-left:12px;font-weight:600;color:#33363b}
+.fx-close{border:0;background:none;width:44px;height:36px;font-size:14px;color:inherit;cursor:pointer}.fx-close:hover{background:#c62828;color:#fff}
+.fx-content{position:relative;overflow:auto;max-width:100%;outline:none;display:grid;touch-action:manipulation}
+.fx-content *{box-sizing:border-box}
+.fx-fit .fx-content{min-width:120px;min-height:40px}
+.fx-frozen .fx-content{opacity:.55;cursor:wait}.fx-frozen .fx-title span::after{content:" (Not Responding)"}
+.fx-scene{min-width:100%;min-height:100%}
+.fx-region,.fx-pane,.fx-group{position:relative;display:block}
+.fx-pane>*,.fx-group>*{position:absolute;left:0;top:0}
+.fx-pane>.fx-shape,.fx-group>.fx-shape{left:var(--x);top:var(--y)}
+.fx-shape{display:block;flex:none;pointer-events:none;overflow:visible}.fx-shape>*{pointer-events:all}
+.fx-vbox{display:flex;flex-direction:column;align-items:flex-start}.fx-hbox{display:flex;align-items:flex-start}.fx-flow{display:flex;flex-wrap:wrap;align-content:flex-start}
+.fx-vbox>:is(.fx-vbox,.fx-hbox,.fx-grid,.fx-border,.fx-stack,.fx-pane,.fx-flow,.fx-tabs,input.fx-text,.fx-area,.fx-list,.fx-separator,.fx-growx){align-self:stretch}
+.fx-hbox>:is(.fx-vbox,.fx-hbox,.fx-grid,.fx-border,.fx-stack,.fx-pane,.fx-tabs,.fx-list,.fx-growy){align-self:stretch}
+.fx-vbox>*,.fx-hbox>*{flex-shrink:0}
+.fx-growx{width:100%}.fx-hbox>.fx-growx{width:auto}
+.fx-stack{display:grid;justify-items:center;align-items:center}.fx-stack>*{grid-area:1/1}
+.fx-stack>:is(.fx-vbox,.fx-hbox,.fx-grid,.fx-border,.fx-stack,.fx-pane,.fx-tabs){place-self:stretch}
+.fx-grid{display:grid;justify-content:start;align-content:start;align-items:center;justify-items:start}
+.fx-grid>:is(.fx-vbox,.fx-hbox,.fx-grid,input.fx-text){justify-self:stretch}
+.fx-border{display:grid;grid-template:"top top top" auto "left center right" 1fr "bottom bottom bottom" auto/auto 1fr auto}
+.fx-border>*{justify-self:stretch;align-self:stretch}.fx-border>:is(.fx-label,.fx-button,.fx-check){justify-self:start;align-self:start}
+.fx-label{white-space:pre;display:inline-flex;align-items:center;min-height:17px;min-width:0}
+.fx-button{font:inherit;color:#333;padding:4px 9px;border:1px solid #b5b5b5;border-radius:3px;background:linear-gradient(#fdfdfd,#dcdcdc);min-height:25px;white-space:pre;cursor:default}
+.fx-button:hover{background:linear-gradient(#fff,#e9e9e9)}.fx-button:active{background:#cfcfcf}
+.fx-content :is(.fx-button,.fx-text,.fx-combo,.fx-list,.fx-tab):focus-visible{outline:2px solid #039ed3;outline-offset:-1px}
+.fx-content:focus-visible{outline:2px solid #039ed3;outline-offset:-2px}
+.fx-disabled{opacity:.4}
+.fx-text{font:inherit;color:#222;background:#fff;border:1px solid #bababa;border-radius:3px;padding:4px 7px;width:165px;min-width:0;height:25px}.fx-vbox>.fx-text:not(.fx-area){width:auto}.fx-area{height:120px;resize:none;width:260px}
+.fx-text::placeholder{color:#999}
+.fx-check{display:inline-flex;gap:6px;align-items:center}.fx-check input{margin:0}
+.fx-combo,.fx-list{font:inherit;color:#222;border:1px solid #bababa;background:#fff;border-radius:3px;min-width:90px;padding:3px}
+.fx-slider{width:140px}
+.fx-progress{width:120px;height:14px;border:1px solid #bababa;border-radius:7px;background:linear-gradient(90deg,#0096c9 var(--p,0%),#e6e6e6 0)}
+.fx-progress.fx-busy{background:repeating-linear-gradient(90deg,#0096c9 0 12px,#cfe9f3 12px 24px)}
+.fx-separator{border-top:1px solid #bbb;min-height:1px}
+.fx-tabs{display:flex;flex-direction:column;min-width:0}.fx-tabbar{display:flex;flex-wrap:wrap;background:#dcdcdc;padding:4px 4px 0;gap:2px}.fx-tab{font:inherit;color:#333;border:1px solid #b5b5b5;border-bottom:0;background:#e6e6e6;border-radius:4px 4px 0 0;padding:5px 12px}.fx-tab.on{background:#f4f4f4;font-weight:600}.fx-tabbody{flex:1;display:grid}
+@media (pointer:coarse){.fx-button,.fx-text:not(.fx-area),.fx-tab{min-height:40px}.fx-text{font-size:16px}}
