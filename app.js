@@ -27,8 +27,9 @@ function show(p, { run = false, focus = false } = {}) {
   if (focus) openDock();
   if (run) go();
 }
-const isTestRun = () => R.isTest(cur.files) && (cur.test || !R.findMain(cur.files));
-function pick(f) { file = f; $("src").value = cur.files[f]; tabs(); draw(); $("ed").scrollTo(0, 0); }
+// With both tests and a main method, the open file decides.
+const isTestRun = () => R.isTest(cur.files) && (!R.findMain(cur.files) || R.isTest({ [file]: cur.files[file] }));
+function pick(f) { file = f; $("run").textContent = isTestRun() ? "Run tests" : "Run"; $("src").value = cur.files[f]; tabs(); draw(); $("ed").scrollTo(0, 0); }
 function tabs() {
   $("files").replaceChildren(...Object.keys(cur.files).map(f => {
     const b = document.createElement("button"); b.type = "button"; b.role = "tab"; b.textContent = f.split("/").pop(); b.title = f; b.dataset.file = f;
