@@ -160,17 +160,33 @@ const ABOUT = `<details class="about"><summary>How running works here, and where
 <li>Some library classes are missing. Use IntelliJ and Gradle for labs and the project.</li></ul>
 <p>Built with <a href="https://teavm.org" target="_blank" rel="noopener">TeaVM</a> and the compiler from <a href="https://openjdk.org" target="_blank" rel="noopener">OpenJDK</a>. See the <a href="licenses.txt" target="_blank">licences</a>.</p></details>`;
 function drawNav() {
-  $("nav").innerHTML = index.map(l => `<a class="lec" href="#lec${l.n}"${l.n === lec ? ' aria-current="page"' : ""}><span>${l.n}</span>${esc(l.title)}</a>` + (l.n === lec ? `<div class="toc">${l.toc.map(t => `<a href="#${t.id}"${t.sec ? ' class="s"' : ""}>${esc(t.t)}</a>`).join("")}</div>` : "")).join("");
+  $("nav").innerHTML = `<a class="lec" href="#home"${lec < 0 ? ' aria-current="page"' : ""}><span></span>Contents</a>` + index.map(l => `<a class="lec" href="#lec${l.n}"${l.n === lec ? ' aria-current="page"' : ""}><span>${l.n}</span>${esc(l.title)}</a>` + (l.n === lec ? `<div class="toc">${l.toc.map(t => `<a href="#${t.id}"${t.sec ? ' class="s"' : ""}>${esc(t.t)}</a>`).join("")}</div>` : "")).join("");
+}
+const isExercise = t => /^(Extra exercise|Exercise \d+):/.test(t.t);
+function home() {
+  const links = ts => `<ul>${ts.map(t => `<li><a href="#${t.id}">${esc(t.t)}</a></li>`).join("")}</ul>`;
+  const schedule = index[0].toc.find(t => /week by week/.test(t.t));
+  return `<header class="lh" id="home"><h1>Programming Methodology</h1><p>2110215. Read each lecture here, press Run beside an example, then change the code and run it again.</p>${schedule ? `<p><a href="#${schedule.id}">Weekly schedule and scores</a></p>` : ""}</header>
+<ol class="contents">${index.map(l => `<li><span class="num" aria-hidden="true">${l.n}</span><div class="what"><h2><a href="#lec${l.n}"><span class="vh">Lecture ${l.n}: </span>${esc(l.title)}</a></h2><p>${esc(l.sub).replace(/\n/g, "<br>")}</p><p>${l.runs} programs to run</p></div><div><h3>Topics</h3>${links(l.toc.filter(t => t.sec && !isExercise(t)))}</div><div><h3>Exercises</h3>${links(l.toc.filter(isExercise))}</div></li>`).join("")}</ol>${ABOUT}`;
 }
 let seen;
 async function route(first) {
-  const h = location.hash.slice(1), m = h.match(/^lec([0-6])(?:-\d+)?$/), n = m ? +m[1] : 0;
+  const h = location.hash.slice(1), m = h.match(/^lec([0-6])(?:-\d+)?$/), n = m ? +m[1] : -1;
+  root.classList.toggle("home", n < 0);
+  if (n < 0) {
+    // The code panel is hidden on the contents page, so nothing may keep running in it.
+    if (!$("stop").disabled) { halt(); $("state").textContent = "Stopped."; }
+    root.classList.remove("dock-open"); document.body.style.overflow = "";
+    lec = -1; seen?.disconnect(); $("main").innerHTML = home(); drawNav();
+    if (!first || h) scrollTo({ top: 0, behavior: "instant" });
+    return;
+  }
   if (n !== lec) {
     let d = lessons[n];
     try { d ||= lessons[n] = await (async () => { const r = await fetch(`data/lec${n}.json`); if (!r.ok) throw Error(r.status); return r.json(); })(); }
     catch { $("main").innerHTML = `<p class="wait">This lecture could not be loaded. <a href="#lec${n}" onclick="location.reload()">Try again</a></p>`; return; }
     lec = n; Object.assign(programs, d.programs);
-    $("main").innerHTML = `<header class="lh" id="lec${n}"><h1>Lecture ${n}: ${esc(d.title)}</h1><p>${esc(d.sub).replace(/\n/g, "<br>")}</p></header>${d.html}<nav class="next" aria-label="Other lectures">${n > 0 ? `<a href="#lec${n - 1}">Lecture ${n - 1}: ${esc(index[n - 1].title)}</a>` : ""}${n < 6 ? `<a href="#lec${n + 1}">Lecture ${n + 1}: ${esc(index[n + 1].title)}</a>` : ""}</nav>${ABOUT}`;
+    $("main").innerHTML = `<header class="lh" id="lec${n}"><h1>Lecture ${n}: ${esc(d.title)}</h1><p>${esc(d.sub).replace(/\n/g, "<br>")}</p></header>${d.html}<nav class="next" aria-label="Other lectures"><a href="#home">Contents</a>${n > 0 ? `<a href="#lec${n - 1}">Lecture ${n - 1}: ${esc(index[n - 1].title)}</a>` : ""}${n < 6 ? `<a href="#lec${n + 1}">Lecture ${n + 1}: ${esc(index[n + 1].title)}</a>` : ""}</nav>${ABOUT}`;
     drawNav();
     seen?.disconnect(); seen = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { $("nav").querySelector(".on")?.classList.remove("on"); const a = $("nav").querySelector(`[href="#${e.target.id}"]`); if (a) { a.classList.add("on"); if (wide()) { const t = a.offsetTop, N = $("nav"); if (t < N.scrollTop + 60 || t > N.scrollTop + N.clientHeight - 60) N.scrollTop = t - N.clientHeight / 2; } } } }, { rootMargin: "-64px 0px -75% 0px" });
     for (const s of $("main").querySelectorAll(".sl,.sec")) seen.observe(s);
