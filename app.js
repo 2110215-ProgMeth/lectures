@@ -168,7 +168,7 @@ const isExercise = t => /^(Extra exercise|Exercise \d+):/.test(t.t);
 function home() {
   const links = ts => `<ul>${ts.map(t => `<li><a href="#${t.id}">${esc(t.t)}</a></li>`).join("")}</ul>`;
   const schedule = index[0].toc.find(t => /week by week/.test(t.t));
-  return `<header class="lh" id="home"><h1>Programming Methodology</h1><p>2110215. Read each lecture here, press Run beside an example, then change the code and run it again.</p>${schedule ? `<p><a href="#${schedule.id}">Weekly schedule and scores</a></p>` : ""}</header>
+  return `<header class="lh" id="home"><h1>Programming Methodology</h1><p>2110215. Read each lecture here, press Run beside an example, then change the code and run it again.</p><p class="start"><a href="#lec0-setup">Set up your tools</a>${schedule ? ` <a href="#${schedule.id}">Weekly schedule and scores</a>` : ""}</p></header>
 <ol class="contents">${index.map(l => `<li><span class="num" aria-hidden="true">${l.n}</span><div class="what"><h2><a href="#lec${l.n}"><span class="vh">Lecture ${l.n}: </span>${esc(l.title)}</a></h2><p>${esc(l.sub).replace(/\n/g, "<br>")}</p><p>${l.runs} programs to run</p></div><div><h3>Topics</h3>${links(l.toc.filter(t => t.sec && !isExercise(t)))}</div><div><h3>Exercises</h3>${links(l.toc.filter(isExercise))}</div></li>`).join("")}</ol>${ABOUT}`;
 }
 let seen;
