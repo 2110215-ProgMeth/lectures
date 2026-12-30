@@ -173,7 +173,7 @@ function home() {
 }
 let seen;
 async function route(first) {
-  const h = location.hash.slice(1), m = h.match(/^lec([0-6])(?:-\d+)?$/), n = m ? +m[1] : -1;
+  const h = location.hash.slice(1), m = h.match(/^lec([0-6])(?:-\w+)?$/), n = m ? +m[1] : -1;
   root.classList.toggle("home", n < 0);
   if (n < 0) {
     // The code panel is hidden on the contents page, so nothing may keep running in it.
