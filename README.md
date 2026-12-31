@@ -7,3 +7,5 @@ Open it at https://2110215-progmeth.github.io/lectures/
 Java 25 is compiled and run inside the browser. No code is sent to a server. JUnit and JavaFX are small versions written for this course, so use IntelliJ and Gradle for labs and the project.
 
 The software used and its licences are listed in [licenses.txt](licenses.txt).
+
+This website was generated with [Claude](https://claude.ai).
